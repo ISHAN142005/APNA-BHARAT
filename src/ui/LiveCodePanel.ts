@@ -13,7 +13,7 @@ const SCENE_CODE_SCRIPTS: readonly SceneCodeScript[] = [
     filename: 'kernel.ts',
     language: 'TypeScript',
     lines: [
-      '// APNA BHARAT // Scene 01: System Boot',
+      '// APNA BHARAT — System Kernel Initialization',
       "import { createKernel, ParticleField } from '@bharat/core';",
       '',
       'const system = createKernel({',
@@ -35,7 +35,7 @@ const SCENE_CODE_SCRIPTS: readonly SceneCodeScript[] = [
     filename: 'tricolor.glsl',
     language: 'GLSL Shader',
     lines: [
-      '// Scene 02: The Tricolor Awakens (WebGL2)',
+      '// Indian Tricolor — WebGL2 Silk Wave Vertex Shader',
       'uniform float uTime;',
       'uniform float uWaveStrength;',
       '',
@@ -58,7 +58,7 @@ const SCENE_CODE_SCRIPTS: readonly SceneCodeScript[] = [
     filename: 'IndiaMap.ts',
     language: 'TypeScript + SVG',
     lines: [
-      '// Scene 03: Holographic India Vector Map',
+      '// Holographic India Vector Cartography',
       "import { INDIA_MAINLAND, INDIA_HUBS } from './indiaGeometry';",
       '',
       'export function renderIndiaHologram() {',
@@ -82,7 +82,7 @@ const SCENE_CODE_SCRIPTS: readonly SceneCodeScript[] = [
     filename: 'AshokaChakra.ts',
     language: 'TypeScript + Math',
     lines: [
-      '// Scene 04: Mathematically Exact 24-Spoke Chakra',
+      '// Mathematically Exact 24-Spoke Ashoka Chakra',
       'export const SPOKE_COUNT = 24;',
       '',
       'export function computeAshokaChakra(cx = 200, cy = 200) {',
@@ -104,7 +104,7 @@ const SCENE_CODE_SCRIPTS: readonly SceneCodeScript[] = [
     filename: 'ModiPortrait.ts',
     language: 'TypeScript + SVG',
     lines: [
-      '// Scene 05: Procedural Chiaroscuro Vector Portrait',
+      '// Procedural Chiaroscuro Vector Portrait',
       'export function createModiPortraitSVG() {',
       '  const beardStrokes = Array.from({ length: 28 }, (_, i) =>',
       "    quadraticEngraving(i / 27, { stroke: '#F8FAFC' })",
@@ -126,7 +126,7 @@ const SCENE_CODE_SCRIPTS: readonly SceneCodeScript[] = [
     filename: 'BjpLotus.ts',
     language: 'TypeScript + SVG',
     lines: [
-      '// Scene 06: Symmetrical BJP Lotus Emblem',
+      '// Symmetrical BJP Lotus Vector Geometry',
       'export function createBjpLotusSVG() {',
       '  const mandala = buildMandalaTicks(200, 200, 166, 176, 32);',
       '  const petals = [',
@@ -149,7 +149,7 @@ const SCENE_CODE_SCRIPTS: readonly SceneCodeScript[] = [
     filename: 'GrandFinale.ts',
     language: 'TypeScript + WebGL',
     lines: [
-      '// Scene 07: Grand Finale — Apna Bharat. Apni Pehchaan.',
+      '// Apna Bharat. Apni Pehchaan. — Unified Composition',
       'export function composeGrandFinale(camera: Camera) {',
       "  camera.pullback({ z: 21.5, ease: 'cubicOut' });",
       '',

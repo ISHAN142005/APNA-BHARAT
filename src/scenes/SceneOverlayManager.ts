@@ -25,9 +25,8 @@ export class SceneOverlayManager {
       </section>
 
       <!-- SCENE 02: THE TRICOLOR AWAKENS -->
-      <section class="scene-layer scene-tricolor" data-scene="tricolor" aria-label="Scene 2: The Tricolor Awakens">
+      <section class="scene-layer scene-tricolor" data-scene="tricolor" aria-label="The Tricolor Awakens">
         <div class="tricolor-stage">
-          <div class="scene-kicker">SCENE 02 // QUANTUM PARTICLE MATRIX</div>
           <div class="tricolor-caption-card">
             <p class="tricolor-concept">
               &ldquo;When you&rsquo;re a coder, but your heart belongs to <span class="highlight-bharat">Bharat</span>.&rdquo;
@@ -42,9 +41,8 @@ export class SceneOverlayManager {
       </section>
 
       <!-- SCENE 03: THE INDIA REVEAL -->
-      <section class="scene-layer scene-india" data-scene="india" aria-label="Scene 3: The India Reveal">
+      <section class="scene-layer scene-india" data-scene="india" aria-label="The India Reveal">
         <div class="india-stage">
-          <div class="scene-kicker">SCENE 03 // HOLOGRAPHIC CARTOGRAPHY</div>
           <div class="india-map-frame">
             ${createIndiaMapSVG('scene3-india')}
           </div>
@@ -57,9 +55,8 @@ export class SceneOverlayManager {
       </section>
 
       <!-- SCENE 04: ASHOKA CHAKRA -->
-      <section class="scene-layer scene-chakra" data-scene="chakra" aria-label="Scene 4: Ashoka Chakra">
+      <section class="scene-layer scene-chakra" data-scene="chakra" aria-label="Ashoka Chakra">
         <div class="chakra-stage">
-          <div class="scene-kicker">SCENE 04 // 24-SPOKE MATHEMATICAL GEOMETRY</div>
           <div class="chakra-visual-frame">
             ${createAshokaChakraSVG('scene4-chakra')}
           </div>
@@ -71,9 +68,8 @@ export class SceneOverlayManager {
       </section>
 
       <!-- SCENE 05: LEADERSHIP REVEAL -->
-      <section class="scene-layer scene-leadership" data-scene="leadership" aria-label="Scene 5: Leadership Reveal">
+      <section class="scene-layer scene-leadership" data-scene="leadership" aria-label="Leadership Reveal">
         <div class="leadership-stage">
-          <div class="scene-kicker">SCENE 05 // VECTOR CHIAROSCURO ILLUSTRATION</div>
           <div class="portrait-visual-frame">
             ${createModiPortraitSVG('scene5-modi')}
           </div>
@@ -86,9 +82,8 @@ export class SceneOverlayManager {
       </section>
 
       <!-- SCENE 06: BJP IDENTITY -->
-      <section class="scene-layer scene-bjp" data-scene="bjp" aria-label="Scene 6: BJP Identity">
+      <section class="scene-layer scene-bjp" data-scene="bjp" aria-label="BJP Identity">
         <div class="bjp-stage">
-          <div class="scene-kicker bjp-kicker">SCENE 06 // POLITICAL IDENTITY EMBLEM</div>
           <div class="bjp-lotus-frame">
             ${createBjpLotusSVG('scene6-bjp')}
           </div>

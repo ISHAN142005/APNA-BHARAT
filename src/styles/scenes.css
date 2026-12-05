@@ -235,9 +235,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  padding-top: 7cqh;
-  padding-bottom: 12cqh;
+  justify-content: flex-end;
+  padding-bottom: 9cqh;
 }
 
 .tricolor-caption-card {
@@ -309,11 +308,11 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(8px, 1.5cqh, 16px);
+  gap: clamp(10px, 2cqh, 20px);
   width: 100%;
   height: 100%;
-  padding-top: 3cqh;
-  padding-bottom: 10cqh;
+  padding-top: 2cqh;
+  padding-bottom: 4cqh;
 }
 
 .india-map-frame {
@@ -469,9 +468,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: clamp(8px, 1.6cqh, 16px);
+  gap: clamp(10px, 2cqh, 20px);
   padding-top: 2cqh;
-  padding-bottom: 9cqh;
+  padding-bottom: 4cqh;
 }
 
 .chakra-visual-frame {
@@ -783,7 +782,7 @@
   align-items: center;
   justify-content: center;
   gap: clamp(12px, 2.2cqh, 24px);
-  padding-bottom: 7cqh;
+  padding-bottom: 2cqh;
 }
 
 .finale-visual-tableau {

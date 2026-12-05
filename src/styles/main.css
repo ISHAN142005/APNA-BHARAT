@@ -76,7 +76,7 @@ body {
   flex-shrink: 0;
   width: clamp(320px, 39vw, 560px);
   height: 100%;
-  padding: 66px 0 92px 18px;
+  padding: 64px 0 18px 18px;
   display: flex;
   flex-direction: column;
   transition:
