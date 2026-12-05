@@ -107,6 +107,7 @@ npm run preview
 - `Space` — Play / Pause
 - `R` — Replay from Scene 01
 - `1`–`7` — Jump directly to Scene 01–07
+- `C` — Toggle Bloom-style Left-Side Live Code IDE Panel
 - `V` — Toggle Desktop / 9:16 Reel View
 - `M` — Toggle Procedural Cinema Audio
 - `Esc` — Exit Clean Reel Record Mode

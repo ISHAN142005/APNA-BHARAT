@@ -6,6 +6,7 @@ import { TimelineController } from './core/timeline';
 import { SCENES, type ViewportMode } from './core/types';
 import { SceneOverlayManager } from './scenes/SceneOverlayManager';
 import { ControlBar } from './ui/ControlBar';
+import { LiveCodePanel } from './ui/LiveCodePanel';
 import { SceneEngine } from './webgl/SceneEngine';
 
 function detectInitialMode(): ViewportMode {
@@ -18,27 +19,32 @@ function detectInitialMode(): ViewportMode {
 function bootstrap(): void {
   const appRoot = document.getElementById('app');
   const stageFrame = document.getElementById('stage-frame');
+  const codePanelHost = document.getElementById('code-panel-host');
   const canvas = document.getElementById('webgl-canvas') as HTMLCanvasElement | null;
   const sceneOverlayRoot = document.getElementById('scene-overlay');
   const flashLayer = document.getElementById('flash-layer');
   const hudRoot = document.getElementById('hud-root');
 
-  if (!appRoot || !stageFrame || !canvas || !sceneOverlayRoot || !hudRoot) {
+  if (!appRoot || !stageFrame || !codePanelHost || !canvas || !sceneOverlayRoot || !hudRoot) {
     throw new Error('APNA BHARAT failed to mount required DOM nodes.');
   }
 
   const prefersReduced =
     window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const initialMode = detectInitialMode();
+  const params = new URLSearchParams(window.location.search);
+  let codePanelEnabled = params.get('code') !== '0';
 
   const timeline = new TimelineController(prefersReduced, initialMode);
   const audio = new ProceduralAudioEngine();
   const engine = new SceneEngine(canvas);
   const overlay = new SceneOverlayManager(sceneOverlayRoot, flashLayer);
+  const liveCodePanel = new LiveCodePanel(codePanelHost);
 
   appRoot.dataset.mode = initialMode;
   appRoot.dataset.reducedMotion = String(prefersReduced);
   appRoot.dataset.cleanRecord = 'false';
+  appRoot.dataset.codePanel = String(codePanelEnabled);
 
   const syncStageDimensions = (): void => {
     const rect = stageFrame.getBoundingClientRect();
@@ -59,6 +65,16 @@ function bootstrap(): void {
     appRoot.dataset.cleanRecord = String(enabled);
     requestAnimationFrame(syncStageDimensions);
     window.setTimeout(syncStageDimensions, 320);
+  };
+
+  const toggleCodePanel = (): boolean => {
+    codePanelEnabled = !codePanelEnabled;
+    appRoot.dataset.codePanel = String(codePanelEnabled);
+    controlBar.setCodePanelActive(codePanelEnabled);
+    requestAnimationFrame(syncStageDimensions);
+    window.setTimeout(syncStageDimensions, 260);
+    window.setTimeout(syncStageDimensions, 480);
+    return codePanelEnabled;
   };
 
   overlay.setOnKeystroke(() => {
@@ -89,8 +105,8 @@ function bootstrap(): void {
     onToggleMode: (nextMode) => {
       applyMode(nextMode);
     },
+    onToggleCodePanel: () => toggleCodePanel(),
     onStartCleanRecord: () => {
-      applyMode('reel');
       setCleanRecord(true);
       timeline.replay();
     },
@@ -106,6 +122,8 @@ function bootstrap(): void {
     },
   });
 
+  controlBar.setCodePanelActive(codePanelEnabled);
+
   // Keyboard shortcuts for smooth cinema & reel recording workflow
   window.addEventListener('keydown', (e) => {
     if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
@@ -116,6 +134,8 @@ function bootstrap(): void {
       timeline.replay();
     } else if (e.key === 'v' || e.key === 'V') {
       applyMode(timeline.getMode() === 'reel' ? 'desktop' : 'reel');
+    } else if (e.key === 'c' || e.key === 'C') {
+      toggleCodePanel();
     } else if (e.key === 'm' || e.key === 'M') {
       audio.toggle();
     } else if (e.key === 'Escape') {
@@ -158,6 +178,7 @@ function bootstrap(): void {
     const snap = timeline.advance(dt);
     engine.render(snap, wallClockSec);
     overlay.update(snap);
+    liveCodePanel.update(snap, codePanelEnabled);
     controlBar.sync(snap);
 
     requestAnimationFrame(tick);

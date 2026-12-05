@@ -6,6 +6,7 @@ export interface ControlBarHandlers {
   onJumpScene: (index: number) => void;
   onSeekRatio: (ratio: number) => void;
   onToggleMode: (mode: ViewportMode) => void;
+  onToggleCodePanel: () => boolean;
   onStartCleanRecord: () => void;
   onExitCleanRecord: () => void;
   onToggleAudio: () => boolean;
@@ -18,6 +19,7 @@ export class ControlBar {
 
   private readonly playBtn: HTMLButtonElement;
   private readonly modeBtn: HTMLButtonElement;
+  private readonly codeBtn: HTMLButtonElement;
   private readonly audioBtn: HTMLButtonElement;
   private readonly motionBtn: HTMLButtonElement;
   private readonly progressFill: HTMLElement;
@@ -44,6 +46,14 @@ export class ControlBar {
         </div>
 
         <div class="hud-top-actions">
+          <button type="button" class="hud-btn is-active" data-action="code" title="Toggle Left-Side Live Code Panel (C)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6" />
+              <polyline points="8 6 2 12 8 18" />
+            </svg>
+            <span>Live Code</span>
+          </button>
+
           <button type="button" class="hud-btn" data-action="mode" title="Switch Desktop / 9:16 Reel View (V)">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <rect x="6" y="2" width="12" height="20" rx="2" />
@@ -122,12 +132,13 @@ export class ControlBar {
 
       <button type="button" class="clean-exit-zone" data-action="exit-clean" aria-label="Exit clean recording mode"></button>
       <div class="clean-toast" data-clean-toast role="status">
-        9:16 Clean Reel Playback • Press ESC or tap top-left to restore UI
+        Clean Record Playback • Press ESC or tap top-left to restore UI
       </div>
     `;
 
     this.playBtn = this.root.querySelector<HTMLButtonElement>('[data-action="play"]')!;
     this.modeBtn = this.root.querySelector<HTMLButtonElement>('[data-action="mode"]')!;
+    this.codeBtn = this.root.querySelector<HTMLButtonElement>('[data-action="code"]')!;
     this.audioBtn = this.root.querySelector<HTMLButtonElement>('[data-action="audio"]')!;
     this.motionBtn = this.root.querySelector<HTMLButtonElement>('[data-action="motion"]')!;
     this.progressFill = this.root.querySelector<HTMLElement>('[data-progress-fill]')!;
@@ -151,6 +162,11 @@ export class ControlBar {
     this.modeBtn.addEventListener('click', () => {
       const next: ViewportMode = this.modeBtn.dataset.currentMode === 'reel' ? 'desktop' : 'reel';
       this.handlers.onToggleMode(next);
+    });
+
+    this.codeBtn.addEventListener('click', () => {
+      const enabled = this.handlers.onToggleCodePanel();
+      this.codeBtn.classList.toggle('is-active', enabled);
     });
 
     this.root
@@ -180,6 +196,10 @@ export class ControlBar {
       const ratio = (e.clientX - rect.left) / Math.max(1, rect.width);
       this.handlers.onSeekRatio(Math.max(0, Math.min(1, ratio)));
     });
+  }
+
+  public setCodePanelActive(enabled: boolean): void {
+    this.codeBtn.classList.toggle('is-active', enabled);
   }
 
   public showCleanToast(): void {
